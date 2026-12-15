@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student CRUD</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f8;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        .form {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+        input {
+            flex: 1;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            color: white;
+            cursor: pointer;
+        }
+
+        #addBtn {
+            background-color: #16a34a;
+        }
+
+        #updateBtn {
+            background-color: #2563eb;
+        }
+
+        .edit {
+            background-color: #f59e0b;
+        }
+
+        .delete {
+            background-color: #dc2626;
+        }
+
+        button:disabled {
+            background-color: #aaa !important;
+            cursor: not-allowed;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 15px;
+            border: 1px solid #ddd;
+            text-align: center;
+        }
+
+        th {
+            background-color: #1e293b;
+            color: white;
+        }
+
+        tr:hover {
+            background-color: #f1f5f9;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Student Management System</h1>
+
+        <!-- Input Form -->
+        <div class="form">
+
+            <input type="text" id="name" placeholder="Student Name">
+
+            <input type="number" id="age" placeholder="Age">
+
+            <input type="text" id="major" placeholder="Major">
+
+            <button id="addBtn" onclick="addStudent()">
+                Add
+            </button>
+
+            <button id="updateBtn" onclick="updateStudent()" disabled>
+                Update
+            </button>
+
+        </div>
+
+        <!-- Student Table -->
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Age</th>
+                    <th>Major</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody id="studentTable"></tbody>
+        </table>
+
+    </div>
+
+    <script>
+
+        // 1. Array of Objects
+        let students = [
+            { id: 1, name: "Dara", age: 20, major: "CSE" },
+            { id: 2, name: "Sokha", age: 21, major: "IT" },
+            { id: 3, name: "Samith", age: 19, major: "CSE" }
+        ];
+
+        let nextId = 4;
+        let editIndex = -1;
+
+        // Get HTML Elements
+        const nameInput = document.getElementById("name");
+        const ageInput = document.getElementById("age");
+        const majorInput = document.getElementById("major");
+
+        const table = document.getElementById("studentTable");
+        const addBtn = document.getElementById("addBtn");
+        const updateBtn = document.getElementById("updateBtn");
+
+
+        // 2. Load Data (READ)
+        function loadData() {
+
+            table.innerHTML = "";
+
+            students.forEach((student, index) => {
+
+                const row = table.insertRow();
+
+                row.insertCell().textContent = student.id;
+                row.insertCell().textContent = student.name;
+                row.insertCell().textContent = student.age;
+                row.insertCell().textContent = student.major;
+
+                row.insertCell().innerHTML = `
+                    <button class="edit"
+                        onclick="editStudent(${index})">
+                        Edit
+                    </button>
+
+                    <button class="delete"
+                        onclick="deleteStudent(${index})">
+                        Delete
+                    </button>
+                `;
+            });
+        }
+
+
+        // 3. Add Student (CREATE)
+        function addStudent() {
+
+            const name = nameInput.value.trim();
+            const age = Number(ageInput.value);
+            const major = majorInput.value.trim();
+
+            // Validation
+            if (!name || age <= 0 || !Number.isInteger(age) || !major) {
+                alert("Please enter valid information!");
+                return;
+            }
+
+            const newStudent = {
+                id: nextId++,
+                name: name,
+                age: age,
+                major: major
+            };
+
+            students.push(newStudent);
+
+            loadData();
+            clearInput();
+        }
+
+
+        // 4. Edit Student
+        function editStudent(index) {
+
+            editIndex = index;
+
+            const student = students[index];
+
+            nameInput.value = student.name;
+            ageInput.value = student.age;
+            majorInput.value = student.major;
+
+            addBtn.disabled = true;
+            updateBtn.disabled = false;
+        }
+
+
+        // 5. Update Student (UPDATE)
+        function updateStudent() {
+
+            if (editIndex === -1) {
+                return;
+            }
+
+            const name = nameInput.value.trim();
+            const age = Number(ageInput.value);
+            const major = majorInput.value.trim();
+
+            // Validation
+            if (!name || age <= 0 || !Number.isInteger(age) || !major) {
+                alert("Please enter valid information!");
+                return;
+            }
+
+            students[editIndex].name = name;
+            students[editIndex].age = age;
+            students[editIndex].major = major;
+
+            loadData();
+            clearInput();
+        }
+
+
+        // 6. Delete Student (DELETE)
+        function deleteStudent(index) {
+
+            if (confirm("Are you sure you want to delete this student?")) {
+
+                students.splice(index, 1);
+
+                loadData();
+                clearInput();
+            }
+        }
+
+
+        // 7. Clear Input
+        function clearInput() {
+
+            nameInput.value = "";
+            ageInput.value = "";
+            majorInput.value = "";
+
+            editIndex = -1;
+
+            addBtn.disabled = false;
+            updateBtn.disabled = true;
+        }
+
+
+        // 8. Load Initial Data
+        loadData();
+
+    </script>
+
+</body>
+</html>

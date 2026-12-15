@@ -1,400 +1,118 @@
-
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!doctype html>
+    <html lang="en">
+    <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mun Samith - CV</title>
-
-    <style>
-      * {
-        box-sizing: border-box;
-      }
-
-      body {
-        margin: 0;
-        padding: 30px 0;
-        background-color: #eeeeee;
-        font-family: Arial, Helvetica, sans-serif;
-        color: #333333;
-        line-height: 1.5;
-      }
-
-      .cv-page {
-        width: 800px;
-        min-height: 1120px;
-        margin: 0 auto;
-        padding: 35px 45px;
-        background-color: white;
-        box-shadow: 0 0 10px rgba(0, 0, 0, 0.15);
-      }
-
-      .header-table {
-        width: 100%;
-      }
-
-      .personal-info {
-        vertical-align: top;
-      }
-
-      .profile-image {
-        width: 125px;
-        height: 155px;
-        object-fit: cover;
-        border-radius: 5px;
-        border: 2px solid #198754;
-      }
-
-      h1 {
-        margin: 0;
-        font-size: 32px;
-        letter-spacing: 2px;
-        color: #222222;
-      }
-
-      .job-title {
-        margin: 5px 0 15px 0;
-        color: #198754;
-        font-size: 20px;
-      }
-
-      address {
-        font-style: normal;
-        font-size: 14px;
-        line-height: 1.8;
-      }
-
-      a {
-        color: #198754;
-        text-decoration: none;
-      }
-
-      a:hover {
-        text-decoration: underline;
-      }
-      .header-line {
-        border: 0;
-        border-top: 2px solid #198754;
-        margin: 20px 0;
-      }
-      section {
-        margin-bottom: 22px;
-      }
-      .section-title {
-        color: #198754;
-        font-size: 19px;
-        letter-spacing: 1px;
-        border-bottom: 1px solid #dddddd;
-        padding-bottom: 5px;
-        margin-bottom: 10px;
-      }
-
-      p {
-        font-size: 14px;
-        margin: 7px 0;
-      }
-      .content-table {
-        width: 100%;
-        border-collapse: collapse;
-      }
-
-      .content-table td {
-        padding: 8px 5px;
-        vertical-align: top;
-      }
-
-      article h3 {
-        margin: 0;
-        color: #1558a6;
-        font-size: 16px;
-      }
-
-      .date {
-        font-weight: bold;
-        color: #555555;
-      }
-
-      ul {
-        margin-top: 8px;
-        margin-bottom: 8px;
-        padding-left: 22px;
-      }
-      li {
-        font-size: 14px;
-        margin-bottom: 4px;
-      }
-      .skills {
-        font-size: 14px;
-        line-height: 1.8;
-      }
-      .language-table {
-        border-collapse: collapse;
-      }
-
-      .language-table td {
-        padding: 4px 15px 4px 0;
-        font-size: 14px;
-      }
-
-      .footer-line {
-        border: 0;
-        border-top: 1px solid #cccccc;
-        margin-top: 25px;
-      }
-
-      footer p {
-        font-size: 13px;
-        color: #666666;
-      }
-
-      /* =========================
-       PRINT
-    ========================= */
-      @media print {
-        body {
-          background-color: white;
-          padding: 0;
-        }
-
-        .cv-page {
-          width: 210mm;
-          min-height: 297mm;
-          margin: 0;
-          padding: 15mm;
-          box-shadow: none;
-        }
-
-        a {
-          color: black;
-        }
-      }
-
-      @media screen and (max-width: 850px) {
-        body {
-          padding: 10px;
-        }
-        .cv-page {
-          width: 100%;
-          padding: 25px;
-        }
-      }
-    </style>
-  </head>
-
-  <body>
-    <!-- A4 CV PAGE -->
+    </head>
+    <body>
     <div class="cv-page">
-      <!-- HEADER -->
-      <header>
-        <table class="header-table" cellpadding="5" cellspacing="0">
-          <tr>
-            <!-- Personal Information -->
+    <header>
+        <table class="header-table">
+        <tr>
             <td class="personal-info">
-              <h1>MUN SAMITH</h1>
-              <h2 class="job-title">Frontend Developer</h2>
-              <address>
-                Tuek L'ak Ti Bei, Phnom Penh<br />
-                088 448 2946<br />
-
+            <h1>MUN SAMITH</h1>
+            <h2 class="job-title">Frontend Developer</h2>
+            <address>
+                Tuek L'ak Ti Bei, Phnom Penh<br>
+                088 448 2946<br>
                 <a href="mailto:munsamith553@gmail.com">
-                  munsamith553@gmail.com
+                munsamith553@gmail.com
                 </a>
-              </address>
+            </address>
             </td>
-
-            <!-- Profile Image -->
             <td align="right" valign="top">
-              <img
-                class="profile-image"
+            <img class="profile-image"
                 src="image.png"
-                alt="Mun Samith Profile Photo" />
+                alt="Mun Samith Profile Photo">
             </td>
-          </tr>
+        </tr>
         </table>
-
-        <hr class="header-line" />
-      </header>
-
-      <!-- MAIN -->
-      <main>
-        <!-- OBJECTIVE -->
+        <hr class="header-line">
+    </header>
+    <main>
         <section>
-          <h2 class="section-title">OBJECTIVE</h2>
-
-          <p>
-            I am a third-year student majoring in Computer Science and
-            Engineering. I am looking for an internship opportunity as a
-            Frontend Developer where I can apply my skills and gain professional
-            experience.
-          </p>
+        <h2 class="section-title">OBJECTIVE</h2>
+        <p>
+            Third-year Computer Science and Engineering student seeking a
+            Frontend Developer internship to apply my skills and gain
+            professional experience.
+        </p>
         </section>
-
-        <!-- SKILLS -->
         <section>
-          <h2 class="section-title">SKILLS</h2>
-
-          <p class="skills">
+        <h2 class="section-title">SKILLS</h2>
+        <p class="skills">
             HTML, CSS, JavaScript, Bootstrap, Tailwind CSS, React.js, Vue.js,
             REST API, Java Spring Boot, C++, C, C#, Python, MySQL, PostgreSQL,
-            Git, GitHub, Docker, Swagger, Postman
-          </p>
-        </section>
-
-        <!-- EDUCATION -->
-        <section>
-          <h2 class="section-title">EDUCATION</h2>
-
-          <table class="content-table">
-            <tr>
-              <td>
-                <article>
-                  <h3>Royal University of Phnom Penh - Bachelor Degree</h3>
-
-                  <p class="date">Present</p>
-
-                  <p>
-                    Currently pursuing a Bachelor Degree in Computer Science and
-                    Engineering at the Royal University of Phnom Penh.
-                  </p>
-                </article>
-              </td>
-            </tr>
-
-            <tr>
-              <td>
-                <article>
-                  <h3>ETEC-Scholarship Program - Backend Development</h3>
-
-                  <p class="date">Present</p>
-
-                  <p>
-                    Studying Java Spring Boot, REST API, MySQL, PostgreSQL,
-                    Docker, Swagger, Postman, and project hosting.
-                  </p>
-                </article>
-              </td>
-            </tr>
-
-            <tr>
-              <td>
-                <article>
-                  <h3>ETEC Center - Frontend Web Development</h3>
-
-                  <p>
-                    Completed an intensive Frontend Web Development course
-                    covering HTML5, CSS3, JavaScript, Bootstrap, Tailwind CSS,
-                    React.js, Git, and GitHub.
-                  </p>
-
-                  <p>
-                    <strong>Projects:</strong>
-                    Zando, Game-Store, MPOS, Restaurant Menu
-                  </p>
-                </article>
-              </td>
-            </tr>
-          </table>
-        </section>
-
-        <!-- EXPERIENCE -->
-        <section>
-          <h2 class="section-title">EXPERIENCE</h2>
-
-          <table class="content-table">
-            <!-- CITO -->
-            <tr>
-              <td>
-                <article>
-                  <h3>CITO Computer - Computer Teacher</h3>
-
-                  <p class="date">Dec 2025 – Apr 2026</p>
-
-                  <ul>
-                    <li>Prepared learning documents for students.</li>
-
-                    <li>Managed tasks and assignments for students.</li>
-
-                    <li>Supported students with computer learning.</li>
-                  </ul>
-
-                  <p>
-                    <strong>Skills:</strong>
-                    Communication, Teaching, Task Management
-                  </p>
-                </article>
-              </td>
-            </tr>
-
-            <!-- ETEC -->
-            <tr>
-              <td>
-                <article>
-                  <h3>ETEC Center - Frontend Developer Intern</h3>
-
-                  <p class="date">Internship</p>
-
-                  <ul>
-                    <li>Built an MPOS (Mini Point of Sale) system.</li>
-
-                    <li>Built a restaurant menu web application.</li>
-
-                    <li>Developed responsive user interfaces.</li>
-
-                    <li>Worked with a team using Git and GitHub.</li>
-                  </ul>
-
-                  <p>
-                    <strong>Skills:</strong>
-                    HTML, CSS, JavaScript, Vue.js, React.js, Git, GitHub
-                  </p>
-                </article>
-              </td>
-            </tr>
-          </table>
-        </section>
-
-        <!-- HABITS -->
-        <section>
-          <h2 class="section-title">HABITS</h2>
-
-          <p>
-            I stay curious by reading technical books, watching technology
-            videos, building mini UIs, and experimenting with small side
-            projects to keep learning new technologies.
-          </p>
-        </section>
-
-        <!-- LANGUAGES -->
-        <section>
-          <h2 class="section-title">LANGUAGES</h2>
-
-          <table class="language-table">
-            <tr>
-              <td>
-                <strong>Khmer:</strong>
-              </td>
-
-              <td>Native</td>
-            </tr>
-
-            <tr>
-              <td>
-                <strong>English:</strong>
-              </td>
-
-              <td>Good communication (Intermediate)</td>
-            </tr>
-          </table>
-        </section>
-      </main>
-
-      <!-- FOOTER -->
-      <footer>
-        <hr class="footer-line" />
-        <p>
-          <strong> References available upon request. </strong>
+            Git, GitHub, Docker, Swagger, Postman.
         </p>
-      </footer>
+        </section>
+        <section>
+        <h2 class="section-title">EDUCATION</h2>
+        <article>
+            <h3>Royal University of Phnom Penh - Bachelor Degree</h3>
+            <p class="date">Present</p>
+            <p>Computer Science and Engineering.</p>
+        </article>
+        <article>
+            <h3>ETEC-Scholarship Program - Backend Development</h3>
+            <p class="date">Present</p>
+            <p>
+            Java Spring Boot, REST API, MySQL, PostgreSQL, Docker,
+            Swagger, Postman, and project hosting.
+            </p>
+        </article>
+        <article>
+            <h3>ETEC Center - Frontend Web Development</h3>
+            <p>
+            HTML5, CSS3, JavaScript, Bootstrap, Tailwind CSS,
+            React.js, Git, and GitHub.
+            </p>
+            <p>
+            <strong>Projects:</strong>
+            Zando, Game-Store, MPOS, Restaurant Menu.
+            </p>
+        </article>
+        </section>
+        <section>
+        <h2 class="section-title">EXPERIENCE</h2>
+        <article>
+            <h3>CITO Computer - Computer Teacher</h3>
+            <p class="date">Dec 2025 – Apr 2026</p>
+            <ul>
+            <li>Prepared learning documents.</li>
+            <li>Managed student tasks and assignments.</li>
+            <li>Supported students with computer learning.</li>
+            </ul>
+        </article>
+        <article>
+            <h3>ETEC Center - Frontend Developer Intern</h3>
+            <p class="date">Internship</p>
+            <ul>
+            <li>Built an MPOS system.</li>
+            <li>Built a restaurant menu web application.</li>
+            <li>Developed responsive interfaces.</li>
+            <li>Worked with Git and GitHub.</li>
+            </ul>
+        </article>
+        </section>
+        <section>
+        <h2 class="section-title">HABITS</h2>
+        <p>
+            Reading technical books, watching technology videos,
+            building mini UIs, and working on side projects.
+        </p>
+        </section>
+        <section>
+        <h2 class="section-title">LANGUAGES</h2>
+        <p><strong>Khmer:</strong> Native</p>
+        <p><strong>English:</strong> Intermediate</p>
+        </section>
+    </main>
+    <footer>
+        <hr class="footer-line">
+        <p><strong>References available upon request.</strong></p>
+    </footer>
     </div>
-  </body>
-</html>
+    </body>
+    </html>
